@@ -6,8 +6,8 @@
 
   const hero = $('.hero'), scene = $('.scene'), vid = $('.vid'), cv = $('.gl'), nav = $('.nav');
   const LOOP_END = 9.6;           // the clip jumps back to a thumbs-up after this point
-  const HEAD = [0.70, 0.20];      // head position in the video (0..1), where the pattern spreads from
-  const DESK = 0.822;              // desk line in the video (0..1): only the wall above it gets the pattern
+  const HEAD = [0.70, 0.22];      // head position in the video (0..1), where the pattern spreads from
+  const DESK = 0.826;              // desk line in the video (0..1): only the wall above it gets the pattern
   const isPhone = () => innerWidth <= 760;
 
   /* ---------------- Video loop ---------------- */
@@ -59,8 +59,9 @@
     // Key the red wall by colour (Cb/Cr), so skin, hair and clothes stay untouched.
     float cb = 0.5 - 0.168736*c.r - 0.331264*c.g + 0.5*c.b;
     float cr = 0.5 + 0.5*c.r - 0.418688*c.g - 0.081312*c.b;
-    float k = 1.0 - smoothstep(0.05, 0.09, distance(vec2(cb, cr), vec2(0.415, 0.80)));
+    float k = 1.0 - smoothstep(0.022, 0.036, distance(vec2(cb, cr), vec2(0.534, 0.476)));
     k *= 1.0 - smoothstep(uDesk - 0.006, uDesk + 0.004, uv.y);
+    k *= 1.0 - smoothstep(0.26, 0.33, dot(c, vec3(0.299, 0.587, 0.114)));
 
     // Block-print tile: four-petal flowers with a dot between them.
     vec2 g = px / uDpr / 58.0;
@@ -76,11 +77,11 @@
     float rv = 1.0 - smoothstep(uReveal - 90.0*uDpr, uReveal, distance(px, uHead));
     float m = pat * k * rv;
 
-    vec3 col = mix(c, c * vec3(0.80, 0.52, 0.60), m * 0.85);
+    vec3 col = mix(c, c * vec3(1.45, 1.55, 1.75) + vec3(0.02, 0.03, 0.06), m * 0.6);
 
     // Warm light that follows the cursor, shown only through the pattern.
     float L = exp(-pow(distance(px, uMouse) / (230.0 * uDpr), 2.0)) * uLight;
-    col += vec3(1.0, 0.604, 0.431) * L * m * 0.6;
+    col += vec3(0.435, 0.694, 1.0) * L * m * 0.5;
 
     o = vec4(col, 1.0);
   }`;
